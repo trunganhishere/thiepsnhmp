@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thiệp mời sinh nhật 🎉 Hà Mai Phương</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ffb6c1;
+      --rose: #ff7eb3;
+      --bg: #fff8fb;
+      --text: #3d2b3d;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #ffeaf2 0%, #fffaf8 100%);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      color: var(--text);
+    }
+    .card {
+      position: relative;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 10px 40px rgba(255, 118, 170, 0.25);
+      width: min(420px, 90%);
+      text-align: center;
+      padding: 32px 24px;
+      overflow: hidden;
+    }
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: var(--rose);
+      font-size: 34px;
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-weight: 600;
+      font-size: 16px;
+      color: #7d5577;
+      margin: 0 0 16px;
+    }
+    .photo {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 6px solid white;
+      box-shadow: 0 0 0 6px #ffd6e0;
+      overflow: hidden;
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    p {
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 12px 0 20px;
+    }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff7eb3, #ffb6c1);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 12px 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 6px 14px rgba(255, 118, 170, 0.25);
+      text-decoration: none;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+    footer {
+      font-size: 13px;
+      color: #8b627b;
+      margin-top: 18px;
+    }
+
+    /* Bong bóng bay */
+    .balloons span {
+      position: absolute;
+      bottom: -100px;
+      width: 36px;
+      height: 46px;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--rose));
+      border-radius: 50% 50% 45% 45%;
+      animation: fly 10s infinite ease-in;
+      opacity: 0.9;
+    }
+    @keyframes fly {
+      0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.1) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="balloons"></div>
+
+    <h1>Thiệp Mời Sinh Nhật 🎂</h1>
+    <h2>Của cô nàng xinh đẹp — Hà Mai Phương 🎀</h2>
+
+    <div class="photo">
+      <!-- Thay ảnh tại đây -->
+      <img src="https://i.postimg.cc/1RWMzgkB/556097401-3252706494905918-7974859075665788454-n.jpg" alt="Ảnh Hà Mai Phương" id="photo" onerror="this.src='https://via.placeholder.com/160x160.png?text=Add+photo'">
+    </div>
+
+    <p>
+      💖 Mến mời bạn đến chung vui cùng Hà Mai Phương
+      <br>cô gái sinh ngày <b>26/10/2004</b>.<br><br>
+      Hứa hẹn có bánh kem, quà xinh và cả những nụ cười thật ngọt ngào vào ngày <strong>25/10/2025!</strong><br>
+      Đừng để Phương thổi nến một mình nha 🎈
+    </p>
+
+    <a href="thamdu.html" class="btn">🎉 Xác nhận tham dự</a>
+    <button class="btn" style="margin-left:8px;" onclick="shareInvite()">💌 Chia sẻ thiệp</button>
+
+    <footer>Thiệp này được tạo bằng cả trái tim 💕</footer>
+  </div>
+
+  <script>
+    // Bong bóng bay ngẫu nhiên
+    const container = document.querySelector('.balloons');
+    for (let i = 0; i < 15; i++) {
+      const balloon = document.createElement('span');
+      balloon.style.left = Math.random() * 100 + '%';
+      balloon.style.animationDuration = 6 + Math.random() * 6 + 's';
+      balloon.style.animationDelay = Math.random() * 3 + 's';
+      balloon.style.background = `radial-gradient(circle at 30% 30%, #fff, hsl(${300 + Math.random() * 60}, 100%, 75%))`;
+      container.appendChild(balloon);
+    }
+
+    // Nút chia sẻ
+    function shareInvite() {
+      const data = {
+        title: 'Thiệp mời sinh nhật 🎂 Hà Mai Phương',
+        text: 'Hà Mai Phương (26/10/2004) mời bạn đến tham dự sinh nhật cực dễ thương! 🎈',
+        url: location.href
+      };
+      if (navigator.share) {
+        navigator.share(data).catch(() => alert('Không thể chia sẻ, vui lòng copy đường link!'));
+      } else {
+        navigator.clipboard?.writeText(location.href).then(() => alert('Đã copy đường link thiệp 🎀'));
+      }
+    }
+
+    // Cho phép thêm ảnh qua URL (?photo=...)
+    const params = new URLSearchParams(location.search);
+    const p = params.get('photo');
+    if (p) document.getElementById('photo').src = p;
+  </script>
+</body>
+</html>
